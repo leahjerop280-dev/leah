@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#e754a3" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>EAVI Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <div>
+          <p class="eyebrow">EAVI College</p>
+          <h1>Expense Tracker</h1>
+        </div>
+        <button class="menu-btn" id="menuBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="view" id="dashboardView">
+        <section class="summary-card">
+          <div class="summary-item">
+            <p>Daily</p>
+            <h2 id="dailyAmount">Ksh 0</h2>
+          </div>
+          <div class="summary-item">
+            <p>Monthly</p>
+            <h2 id="monthlyAmount">Ksh 0</h2>
+          </div>
+          <div class="summary-item">
+            <p>Yearly</p>
+            <h2 id="yearlyAmount">Ksh 0</h2>
+          </div>
+        </section>
+
+        <section class="quick-actions">
+          <button class="action-btn" id="exportBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export</span>
+          </button>
+          <button class="action-btn" id="reportsNavBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Reports</span>
+          </button>
+        </section>
+
+        <section class="list-card">
+          <div class="list-header">
+            <div>
+              <p class="eyebrow">History</p>
+              <h2>Recent expenses</h2>
+            </div>
+            <button id="clearAll" class="btn-text">Clear all</button>
+          </div>
+          <ul id="expenseList" class="expense-list"></ul>
+        </section>
+      </div>
+
+      <div class="view hidden" id="addView">
+        <section class="form-card">
+          <div class="form-header">
+            <div>
+              <p class="eyebrow">New Entry</p>
+              <h2>Add Expense</h2>
+            </div>
+          </div>
+          <form id="expenseForm">
+            <label>
+              Expense Title
+              <input type="text" id="titleInput" placeholder="Books, Lunch, Transport" required />
+            </label>
+            <label>
+              Amount (Ksh)
+              <input type="number" id="amountInput" placeholder="0.00" min="0.01" step="0.01" required />
+            </label>
+            <label>
+              Date
+              <input type="date" id="dateInput" required />
+            </label>
+            <label>
+              Category
+              <select id="categoryInput">
+                <option value="Transport">Transport</option>
+                <option value="Food">Food</option>
+                <option value="Books">Books</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <button type="submit" class="btn-primary">Save Expense</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="view hidden" id="reportsView">
+        <section class="reports-card">
+          <div class="reports-header">
+            <p class="eyebrow">Analytics</p>
+            <h2>Spending Reports</h2>
+          </div>
+          <div class="report-filters">
+            <button class="filter-btn active" data-period="week">Week</button>
+            <button class="filter-btn" data-period="month">Month</button>
+            <button class="filter-btn" data-period="year">Year</button>
+          </div>
+          <div class="report-content">
+            <div class="stat-box">
+              <span class="stat-label">Total Spent</span>
+              <span class="stat-value" id="reportTotal">Ksh 0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Transactions</span>
+              <span class="stat-value" id="reportCount">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Average</span>
+              <span class="stat-value" id="reportAverage">Ksh 0</span>
+            </div>
+          </div>
+          <div class="category-breakdown">
+            <h3>By Category</h3>
+            <div id="categoryList" class="category-list"></div>
+          </div>
+          <button id="exportReportBtn" class="btn-primary">Export Report</button>
+        </section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-view="add">
+        <div class="nav-add-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </div>
+        <span>Add</span>
+      </button>
+      <button class="nav-btn" data-view="reports">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <span>Reports</span>
+      </button>
+    </nav>
+
+    <div class="settings-overlay" id="settingsOverlay"></div>
+    <aside class="settings-panel" id="settingsPanel">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button class="close-btn" id="closeSettings">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="settings-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Dark Mode</span>
+            <span class="setting-desc">Switch to dark theme</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Currency</span>
+            <span class="setting-desc">Kenyan Shilling (Ksh)</span>
+          </div>
+          <span class="setting-value">KES</span>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Data</span>
+            <span class="setting-desc">Manage your expense data</span>
+          </div>
+        </div>
+        <button class="btn-secondary" id="exportDataBtn">Export All Data</button>
+        <button class="btn-danger" id="deleteAllBtn">Delete All Data</button>
+        <div class="app-info">
+          <p>EAVI College Expense Tracker</p>
+          <p>Version 1.0</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="modal-overlay" id="editModalOverlay"></div>
+    <div class="modal" id="editModal">
+      <div class="modal-header">
+        <h2>Edit Expense</h2>
+        <button class="close-btn" id="closeEditModal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editIndex">
+        <label>
+          Expense Title
+          <input type="text" id="editTitle" required />
+        </label>
+        <label>
+          Amount (Ksh)
+          <input type="number" id="editAmount" min="0.01" step="0.01" required />
+        </label>
+        <label>
+          Date
+          <input type="date" id="editDate" required />
+        </label>
+        <label>
+          Category
+          <select id="editCategory">
+            <option value="Transport">Transport</option>
+            <option value="Food">Food</option>
+            <option value="Books">Books</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelEdit">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
